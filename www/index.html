@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>tds1.0</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar left">
+      <div class="card">
+        <div class="card-title">Трон</div>
+        <div class="bar-wrap">
+          <div id="throneHpFill" class="bar-fill hp"></div>
+          <span id="throneHpText" class="bar-text">HP 30 / 30</span>
+        </div>
+        <div class="bar-wrap">
+          <div id="throneXpFill" class="bar-fill txp"></div>
+          <span id="throneXpText" class="bar-text">Трон ур. 1 • 0 / 100</span>
+        </div>
+      </div>
+
+      <div class="card stats-grid">
+        <div class="pill">Золото: <strong id="goldVal">240</strong></div>
+        <div class="pill shard">Осколки: <strong id="shardVal">2</strong></div>
+        <div class="pill coin">Твердкойны: <strong id="coinVal">5</strong></div>
+        <div class="pill">Волна: <strong id="waveVal">0</strong></div>
+      </div>
+
+      <div class="card">
+        <div id="mapButtons" class="row">
+          <button class="btn small active" data-map="snake" type="button">Змейка</button>
+          <button class="btn small" data-map="loop" type="button">Петля</button>
+          <button class="btn small" data-map="zigzag" type="button">Коридор</button>
+        </div>
+        <div class="row">
+          <button id="speedBtn" class="btn small" type="button">1x</button>
+          <button id="muteBtn" class="btn small" type="button">Звук</button>
+        </div>
+        <div class="row">
+          <button id="waveBtn" class="btn primary" type="button">Старт волны</button>
+        </div>
+        <div id="previewBox" class="muted-box">Волна 1: знаменосцы, големы, Рошан (6.0 брони)</div>
+        <div class="row">
+          <button id="saveBtn" class="btn small" type="button">Сохранить</button>
+          <button id="loadBtn" class="btn small" type="button">Загрузить</button>
+          <button id="resetBtn" class="btn danger small" type="button">Заново</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Герой (постоянно)</div>
+        <div class="bar-wrap">
+          <div id="heroXpFill" class="bar-fill hxp"></div>
+          <span id="heroXpText" class="bar-text">Ур. 1 • 0 / 80 XP</span>
+        </div>
+        <div class="subline">Очков навыков: <strong id="spVal">0</strong></div>
+        <div id="talentList" class="talent-list"></div>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <canvas id="gameCanvas"></canvas>
+    </main>
+
+    <aside class="sidebar right">
+      <div class="card">
+        <div class="card-title">Башни</div>
+        <div id="towerGrid" class="tower-grid"></div>
+        <div id="towerDesc" class="muted-box"></div>
+        <div id="buildConfirm" class="confirm-box hidden">
+          <div id="buildConfirmText">Построить?</div>
+          <div class="row">
+            <button id="confirmBuildBtn" class="btn primary small" type="button">Подтвердить</button>
+            <button id="cancelBuildBtn" class="btn danger small" type="button">Отмена</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="inspectorCard" class="card hidden">
+        <div id="inspectorTitle" class="card-title">Башня</div>
+        <div id="inspectorStats" class="muted-box"></div>
+        <div class="row">
+          <button id="upgradeBtn" class="btn primary small" type="button">Улучшить</button>
+          <button id="sellBtn" class="btn danger small" type="button">Продать</button>
+        </div>
+        <div id="evoBox" class="evo-box hidden"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Способности (за осколки)</div>
+        <div id="abilityList" class="ability-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Сундук (3 Твердкойна)</div>
+        <div class="subline">Шанс башни Дракона: <strong>0.5%</strong></div>
+        <button id="openChestBtn" class="btn gold-btn" type="button">Открыть сундук</button>
+        <div id="chestAnimBox" class="chest-anim hidden">
+          <div id="chestIcon" class="chest-lid">🎁</div>
+          <div class="reel-window">
+            <div id="reelStrip" class="reel-strip"></div>
+            <div class="reel-marker"></div>
+          </div>
+          <div id="chestResult" class="subline"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <input id="cheatInput" class="input" type="text" placeholder="Код..." autocomplete="off" />
+          <button id="cheatUnlockBtn" class="btn small" type="button">OK</button>
+        </div>
+        <div id="cheatPanel" class="cheat-panel hidden">
+          <div class="row">
+            <button class="btn small" data-cheat="gold" type="button">+1000 зол.</button>
+            <button class="btn small" data-cheat="shards" type="button">+20 оск.</button>
+            <button class="btn small" data-cheat="coins" type="button">+30 ТВК</button>
+          </div>
+          <div class="row">
+            <button class="btn small" data-cheat="sp" type="button">+10 очков</button>
+            <button class="btn small" data-cheat="roshan" type="button">Спавн Рошана</button>
+            <button class="btn danger small" data-cheat="clear" type="button">Очистить</button>
+          </div>
+          <div class="row">
+            <input id="cheatWaveInput" class="input" type="number" min="1" value="100" />
+            <button id="cheatWaveBtn" class="btn primary small" type="button">На волну</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
